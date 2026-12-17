@@ -1,0 +1,147 @@
+---
+import Icon from '../components/Icon.astro';
+import Section from '../components/Section.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { profile, contact, projects, experience, skills, certifications } from '../data/content.js';
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/manrope';
+import '../styles.css';
+
+const links = [
+  { label: 'Email', icon: 'mail', text: contact.email, href: `mailto:${contact.email}` },
+  { label: 'LinkedIn', icon: 'user', text: contact.linkedin.replace('https://www.', ''), href: contact.linkedin },
+  { label: 'GitHub', icon: 'code', text: contact.github.replace('https://', ''), href: contact.github },
+  { label: 'Instagram', icon: 'camera', text: '@_shafeeq_shaik', href: contact.instagram },
+];
+const sections = [
+  { id: 'projects', label: 'Projects', icon: 'layers' },
+  { id: 'experience', label: 'Experience', icon: 'briefcase' },
+  { id: 'skills', label: 'Skills', icon: 'spark' },
+  { id: 'contact', label: 'Contact', icon: 'send' },
+];
+const title = `${profile.name} · Portfolio`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="theme-color" content="#0a0b0d" />
+    <meta name="description" content={profile.description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={profile.description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={Astro.site} />
+    <link rel="canonical" href={Astro.site} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div class="backdrop" aria-hidden="true"></div>
+
+    <nav class="glass dock" aria-label="Sections">
+      {sections.map((s) => (
+        <a href={`#${s.id}`}><Icon name={s.icon} size={18} /><span>{s.label}</span></a>
+      ))}
+    </nav>
+
+    <main>
+      <header class="glass hero">
+        <div class="banner" aria-hidden="true"></div>
+        {profile.photo
+          ? <img class="avatar" src={profile.photo} alt={`Photo of ${profile.name}`} width="560" height="560" />
+          : <span class="avatar" aria-hidden="true">{profile.initials}</span>}
+        <h1>{profile.name}</h1>
+        <p class="headline">{profile.headline}</p>
+        <p class="status"><span class="dot" aria-hidden="true"></span>{profile.status}</p>
+        <p class="lead">{profile.intro}</p>
+        <ul class="actions">
+          {links.map((link) => (
+            <li><a class="button" href={link.href}><Icon name={link.icon} size={18} />{link.label}</a></li>
+          ))}
+        </ul>
+      </header>
+
+      <ul class="facts">
+        {profile.facts.map((fact) => (
+          <li class="glass">
+            <Icon name={fact.icon} size={22} />
+            <span class="meta">{fact.label}</span>
+            <strong>{fact.value}</strong>
+            {fact.note && <span class="meta">{fact.note}</span>}
+          </li>
+        ))}
+      </ul>
+
+      <Section id="projects" title="Projects">
+        {projects.map((project) => <ProjectCard project={project} />)}
+      </Section>
+
+      <Section id="experience" title="Experience">
+        <ol class="timeline">
+          {experience.map((job) => (
+            <li>
+              <article class="glass panel">
+                <h3>{job.organization}</h3>
+                <p class="meta">{job.location}</p>
+                {job.roles.map((role) => (
+                  <div class="role">
+                    <h4>{role.title}</h4>
+                    <p class="meta">{role.dates}</p>
+                    <ul>
+                      {role.points.map((point) => <li>{point}</li>)}
+                    </ul>
+                  </div>
+                ))}
+              </article>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <Section id="skills" title="Skills & Certifications">
+        <div class="grid">
+          {skills.map((skill) => (
+            <div class="glass panel">
+              <h3><Icon name={skill.icon} />{skill.group}</h3>
+              <ul class="tags">
+                {skill.items.map((item) => <li>{item}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <ul class="certs">
+          {certifications.map((cert) => (
+            <li class="glass panel">
+              <span class="tile"><Icon name="award" size={24} /></span>
+              <div>
+                <h3>{cert.name}</h3>
+                <p class="meta">{cert.issuer} · {cert.date}</p>
+                <p class="meta">{cert.note}</p>
+                {cert.link && <a class="verify" href={cert.link}>Verify certificate<Icon name="arrow" size={15} /></a>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section id="contact" title="Contact">
+        <div class="glass panel">
+          <p class="seeking">{profile.seeking}</p>
+          <ul class="contact-list">
+            {links.map((link) => (
+              <li>
+                <a href={link.href}>
+                  <span class="tile"><Icon name={link.icon} /></span>
+                  <span><strong>{link.label}</strong><span class="meta">{link.text}</span></span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Section>
+    </main>
+  </body>
+</html>

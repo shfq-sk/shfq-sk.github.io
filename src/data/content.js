@@ -1,0 +1,158 @@
+// All text on the site lives in this file. Edit here, not in the components.
+//
+// SOURCE OF FACTS: the owner's resume (kept locally, not in git) and answers
+// the owner gives directly. Do not add or embellish anything else.
+
+export const profile = {
+  name: 'Shafeeq Shaik',
+  headline: 'Biomedical Engineering Student',
+  initials: 'SS',
+  // Optional headshot: put it in public/images/ and set e.g. '/images/me.jpg'.
+  // The initials show while this is empty.
+  photo: '/images/shafeeq.jpg',
+  // "Sophomore" goes out of date: check it each school year.
+  intro:
+    'Sophomore Biomedical Engineering student at San José State University interested in bioinformatics and genomics, with hands-on experience in biomechanics research, CAD, and Python.',
+  // Short version of `seeking`, shown at the top of the page.
+  status: 'Seeking research or internship opportunities',
+  seeking:
+    'Seeking a research or internship opportunity to apply coursework and project experience toward computational biology and genomics.',
+  facts: [
+    { icon: 'cap', label: 'Education', value: 'BS Biomedical Engineering, SJSU', note: 'Expected May 2029' },
+    { icon: 'dna', label: 'Focus', value: 'Bioinformatics & Genomics', note: 'Bioinformatics minor in progress' },
+    { icon: 'pin', label: 'Based in', value: 'San Francisco Bay Area', note: '' },
+  ],
+  description:
+    'Portfolio of Shafeeq Shaik, a Biomedical Engineering student at San José State University interested in bioinformatics and genomics.',
+};
+
+export const contact = {
+  email: 'shafi2007.sk@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/shafeeq-shaik23',
+  github: 'https://github.com/shfq-sk',
+  instagram: 'https://www.instagram.com/_shafeeq_shaik',
+};
+
+// Each project is one expandable card.
+// `icon` is a name from src/components/Icon.astro.
+// `image` is optional: put the file in public/images/ and add
+//   image: { src: '/images/name.jpg', alt: 'What the photo shows' }
+export const projects = [
+  {
+    title: 'Planar Biaxial Tester',
+    icon: 'axes',
+    meta: 'Undergraduate research · Aug 2025 – Present',
+    summary: 'A low-cost tester for characterizing soft tissue mechanics.',
+    details: [
+      'Design, build, and test the tester, using LEGO components for the frame, 3D-modeled buckets for loading weights, and fishing line to transmit load.',
+      'Fabricate latex specimens with a black speckle pattern.',
+      'Analyze specimen quality and test performance in MATLAB.',
+    ],
+    tags: ['MATLAB', '3D modeling', 'Specimen fabrication'],
+  },
+  {
+    title: 'BABDC Conference Website',
+    icon: 'browser',
+    meta: 'Website Lead · Sep 2026 – Present',
+    summary: 'The website for the 2027 Bay Area Biomedical Device Conference.',
+    details: [
+      'Designed and built babdc.org from scratch, replacing an outdated Wix site that was difficult to maintain.',
+      'Created reusable components and data files so content updates happen in one file, making the site easy for future officers to maintain.',
+      'Deployed on Cloudflare for about $15 per year.',
+    ],
+    tags: ['Astro', 'Tailwind CSS', 'Cloudflare'],
+    link: { label: 'Visit babdc.org', href: 'https://babdc.org' },
+  },
+  {
+    title: 'Tibial Impactor Redesign',
+    icon: 'cube',
+    badge: 'Student team project',
+    meta: 'SJSU BME · 5 members · Fall 2026',
+    summary: 'Redesigning a tibial impactor to address crack and fracture failures at its quick-connect joint.',
+    details: [
+      'The team is redesigning the DePuy Attune RP Tibial Impactor to address crack and fracture failures at the quick-connect joint reported in FDA MAUDE.',
+      'My part: modeled the strike cap component in SolidWorks.',
+    ],
+    tags: ['SolidWorks', 'CAD'],
+  },
+];
+
+// An organization with several roles lists them newest first.
+export const experience = [
+  {
+    organization: 'SJSU – Davidson College of Engineering',
+    location: 'San Jose, CA',
+    roles: [
+      {
+        title: 'Undergraduate Research Assistant',
+        dates: 'Aug 2025 – Present',
+        points: ['Planar biaxial tester for soft tissue mechanics (see Projects).'],
+      },
+    ],
+  },
+  {
+    organization: '2027 Bay Area Biomedical Device Conference (BABDC)',
+    location: 'San Jose, CA',
+    roles: [
+      {
+        title: 'Website Lead',
+        dates: 'Sep 2026 – Present',
+        points: ['Designed and built babdc.org (see Projects).'],
+      },
+    ],
+  },
+  {
+    organization: 'Indian Students Organization – SJSU',
+    location: 'San Jose, CA',
+    roles: [
+      {
+        title: 'Treasurer / Director of Finance',
+        dates: 'Oct 2026 – Present',
+        points: [
+          'Manage finances for Raas Garba x DJ Night 2026, the club’s largest event (approx. $20–30K, SJSU Event Center).',
+          'Process reimbursements and book rooms for upcoming events.',
+        ],
+      },
+      {
+        title: 'Chief Coordinator (Finance)',
+        dates: 'Sep 2026 – Oct 2026',
+        points: ['Supported the finance director with event finances, room bookings, and reimbursement forms.'],
+      },
+      {
+        title: 'Social Media Coordinator',
+        dates: 'Aug 2026 – Sep 2026',
+        points: ['Brainstormed content ideas and created reels and posters to promote club events.'],
+      },
+    ],
+  },
+];
+
+export const skills = [
+  { group: 'Programming & analysis', icon: 'chart', items: ['Python', 'MATLAB'] },
+  { group: 'Design', icon: 'cube', items: ['SolidWorks', 'CAD / 3D modeling'] },
+  { group: 'Web', icon: 'browser', items: ['HTML/CSS', 'Astro', 'Tailwind CSS'] },
+  { group: 'Lab', icon: 'flask', items: ['TLC', 'Specimen fabrication'] },
+  {
+    group: 'Languages',
+    icon: 'globe',
+    items: ['English (native/bilingual)', 'Telugu (native/bilingual)', 'Hindi (native/bilingual)', 'Spanish (limited working)'],
+  },
+];
+
+// Taken from the certificates themselves. Do not add the certificate files to the repo.
+export const certifications = [
+  {
+    name: 'SOLIDWORKS Design Associate (CSWA)',
+    issuer: 'Dassault Systèmes',
+    date: 'December 2026',
+    note: 'Credential ID C-2J9MAPTKG6',
+    link: '',
+  },
+  {
+    name: 'Python Developer Certification',
+    issuer: 'freeCodeCamp',
+    date: 'August 2026',
+    note: 'Approximately 300 hours of work',
+    link: 'https://freecodecamp.org/certification/shfq/python-v9',
+  },
+];

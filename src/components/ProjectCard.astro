@@ -1,0 +1,30 @@
+---
+import Icon from './Icon.astro';
+
+const { project } = Astro.props;
+---
+
+<details class="glass card">
+  <summary>
+    <span class="tile"><Icon name={project.icon} size={24} /></span>
+    <span class="card-head">
+      <h3>{project.title}</h3>
+      <span class="meta">{project.meta}</span>
+      {project.badge && <span class="badge">{project.badge}</span>}
+    </span>
+    <span class="chevron"><Icon name="chevron" /></span>
+    <span class="summary-text">{project.summary}</span>
+  </summary>
+  <div class="card-body">
+    {project.image && <img src={project.image.src} alt={project.image.alt} loading="lazy" />}
+    <ul>
+      {project.details.map((point) => <li>{point}</li>)}
+    </ul>
+    <ul class="tags">
+      {project.tags.map((tag) => <li>{tag}</li>)}
+    </ul>
+    {project.link && (
+      <p><a class="button" href={project.link.href}>{project.link.label}<Icon name="arrow" size={16} /></a></p>
+    )}
+  </div>
+</details>
