@@ -3,7 +3,6 @@ import Icon from '../components/Icon.astro';
 import Section from '../components/Section.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { profile, contact, projects, experience, skills, certifications } from '../data/content.js';
-import '@fontsource-variable/fraunces';
 import '@fontsource-variable/manrope';
 import '../styles.css';
 
@@ -28,7 +27,7 @@ const title = `${profile.name} · Portfolio`;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
-    <meta name="theme-color" content="#0a0b0d" />
+    <meta name="theme-color" content="#050505" />
     <meta name="description" content={profile.description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={profile.description} />

@@ -9,7 +9,7 @@ One-page static portfolio built with Astro. No framework components, no client-s
 | `src/data/content.js` | All site content. Start here. |
 | `src/pages/index.astro` | Page structure and `<head>` |
 | `src/components/` | `Section`, `ProjectCard` (a native `<details>` element) and `Icon` (inline SVG line icons) |
-| `src/styles.css` | All styling: frosted "glass" panels over a smooth navy-to-graphite gradient with a faint speckle, one muted steel-blue accent, dark theme only; the headshot stays in color; fonts are Fraunces (headings) and Manrope (body), self-hosted via Fontsource |
+| `src/styles.css` | All styling: near-solid panels (frosted glass on the menu only) over a smooth black-to-graphite gradient with a faint speckle, no color accent, dark theme only; the headshot stays in color; the only font is Manrope, self-hosted via Fontsource |
 | `.github/workflows/deploy.yml` | Build and deploy to GitHub Pages |
 
 ## Rules from the owner
