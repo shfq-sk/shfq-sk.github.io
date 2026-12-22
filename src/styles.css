@@ -280,3 +280,6 @@ h2 { position: static; margin-bottom: 1.5rem; padding-bottom: 0.9rem; border-bot
 h3, h4, strong { font-weight: 600; letter-spacing: -0.005em; }
 .hero h1 { font-weight: 300; }
 .hero .headline { font-weight: 600; }
+
+/* Cards with more than one part (website and app). */
+.card-body h4 { margin-top: 1.25rem; }

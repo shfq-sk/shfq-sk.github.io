@@ -40,37 +40,52 @@ export const contact = {
 // Visitors can click an image to open it full size.
 export const projects = [
   {
-    // Do not link to the live app or its source: it holds real attendee data.
-    // The screenshots use demo data only.
-    title: 'BABDC 2027 Check-in App',
+    // Say who built what: the website was a team of three (owner is the lead),
+    // the check-in app was solo. Never name teammates. Link only babdc.org:
+    // the app holds real attendee data. The screenshots use demo data only.
+    title: 'BABDC 2027 Website and Check-in App',
     icon: 'qr',
     badge: 'Featured',
     meta: '2027 Bay Area Biomedical Device Conference',
-    summary: 'Built and deployed a web app to manage attendee check-in for a student-run biomedical device conference.',
-    details: [
-      'Full-stack app with Next.js, React and TypeScript on a Supabase (PostgreSQL) backend, deployed on Vercel.',
-      'QR code check-in using a phone camera, with name/email search, badge tracking and live attendance counts.',
-      'Excel/CSV import with column matching and preview, so attendee lists can be re-uploaded without creating duplicate IDs or losing check-in records.',
-      'Personalized QR code emails with batch sending and duplicate-send protection.',
-      'Attendee data secured with role-based access control, PostgreSQL Row Level Security and approval-based staff accounts.',
-      'Email delivery set up with Resend and Cloudflare DNS (SPF, DKIM, DMARC).',
-      'Automated tests (Vitest) and GitHub Actions pipelines for type checks, builds, tests and secret scanning.',
-    ],
-    tags: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Supabase', 'Vercel', 'Resend', 'Cloudflare', 'Docker', 'Vitest', 'GitHub Actions'],
-    images: [
+    summary: 'The conference website, built by a team of three that I lead, and an attendee check-in app that I built solo.',
+    parts: [
       {
-        src: '/images/babdc-checkin-search.jpg',
-        alt: 'Check-in search screen with demo data: two matching attendees, a count of 128 of 200 checked in and 117 badges given, and a table by attendee type',
-        width: 900,
-        height: 820,
+        heading: 'Conference website · Team of three, I am the Website Team Lead',
+        points: [
+          'Built from scratch with Astro and Tailwind CSS, replacing an outdated Wix site that was hard to maintain.',
+          'Reusable components and data files, so content updates happen in one file.',
+          'Hosted on Cloudflare for about $15 per year.',
+        ],
+        link: { label: 'Visit babdc.org', href: 'https://babdc.org' },
       },
       {
-        src: '/images/babdc-checkin-attendee.jpg',
-        alt: 'Demo attendee page showing check-in and badge times, undo buttons, an Email QR code button and the QR code',
-        width: 900,
-        height: 1040,
+        heading: 'Check-in app · Built solo, using Claude Code',
+        points: [
+          'Next.js, React and TypeScript on a Supabase (PostgreSQL) backend, deployed on Vercel.',
+          'QR code check-in from a phone camera, with name/email search, badge tracking and live attendance counts.',
+          'Excel/CSV import with column matching and duplicate-ID protection.',
+          'Personalized QR code emails with batch sending and duplicate-send protection.',
+          'Role-based access control, Row Level Security and approval-based staff accounts.',
+          'Email through Resend with Cloudflare DNS (SPF, DKIM, DMARC).',
+          'Vitest tests, GitHub Actions for type checks, builds, tests and secret scanning, and Docker.',
+        ],
+      images: [
+        {
+          src: '/images/babdc-checkin-search.jpg',
+          alt: 'Check-in search screen with demo data: two matching attendees, a count of 128 of 200 checked in and 117 badges given, and a table by attendee type',
+          width: 900,
+          height: 820,
+        },
+        {
+          src: '/images/babdc-checkin-attendee.jpg',
+          alt: 'Demo attendee page showing check-in and badge times, undo buttons, an Email QR code button and the QR code',
+          width: 900,
+          height: 1040,
+        },
+      ],
       },
     ],
+    tags: ['Astro', 'Tailwind CSS', 'Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Supabase', 'Vercel', 'Claude Code', 'Resend', 'Cloudflare', 'Docker', 'Vitest', 'GitHub Actions'],
   },
   {
     // Facts and plot come from the README of the linked repository.
@@ -105,10 +120,9 @@ export const projects = [
     meta: 'Exploratory analysis · Public ClinVar data',
     summary: 'Exploratory analysis of public ClinVar data: how do pathogenic and benign germline TP53 variants differ by type and position in the protein?',
     details: [
-      'Cleaned the December 2026 ClinVar release in Python, going from 3,969 unique TP53 variants to 2,342 with a clear pathogenic or benign classification.',
-      '94% of pathogenic missense variants were in the DNA-binding domain, compared with 27% of benign ones.',
-      'Tested the pattern by shuffling the labels 10,000 times; no shuffle was as extreme as the real data.',
-      'Limitation: the clustering is partly built into the classifications, because location can be used as evidence of pathogenicity. It is not an independent biological discovery.',
+      'Compared 2,342 classified variants (pathogenic/likely pathogenic vs. benign/likely benign) by type and protein position, in Python.',
+      'Used a permutation test on missense positions, shuffling the labels 10,000 times.',
+      'Limitation: some of the clustering is built into the classifications, because location can be used as evidence of pathogenicity. It is not an independent biological discovery.',
       'Limitation: this is not clinical interpretation and must not be used for any health decision.',
       'Limitation: one gene, from one dated release of submitted data.',
       'Data: ClinVar (NCBI); protein domains from UniProt (CC BY 4.0).',
@@ -131,7 +145,7 @@ export const projects = [
     meta: 'Independent learning project · Public NCBI GEO data',
     summary: 'Which genes differ between lung tumors and neighboring normal tissue in non-smoking women?',
     details: [
-      'Reanalyzed GSE19804: 120 paired tumor and adjacent normal samples from 60 female patients in Taiwan.',
+      'Reanalyzed GSE19804: 60 tumor/normal pairs (120 samples) from female patients in Taiwan.',
       'Built a Python pipeline that cleans the data, checks sample quality, runs PCA and applies a paired t-test with Benjamini-Hochberg correction to 20,848 genes.',
       'Found 383 genes at least 2-fold higher and 800 at least 2-fold lower in tumors (adjusted p < 0.05).',
       'Exploratory and simplified: the results are associations and have not been validated in a second dataset or in the lab.',
@@ -155,11 +169,11 @@ export const projects = [
     meta: 'Exploratory analysis · Public FDA data',
     summary: 'Exploratory analysis of public FDA adverse event reports: what failure modes do reports on orthopedic surgical impactors describe?',
     details: [
-      'Analyzed 28,881 openFDA MAUDE reports received 2015–2025, after excluding non-impactors and near-certain copies.',
+      'Analyzed 28,881 openFDA MAUDE reports received 2015–2025, after excluding non-impactors. Near-certain duplicates were removed.',
       'Grouped the described failures in Python using coded problem fields and phrase rules. Fracture or breakage was the most common, appearing in 79.9% of reports.',
-      'In a 150-report spot check by an AI assistant, not an independent expert, 8.0% had at least one wrong label.',
       'Limitation: reports are unverified and incomplete. Some are voluntary, many events are never reported, and some duplicates remain.',
-      'Limitation: no failure rates. MAUDE has no count of instruments in use or procedures done.',
+      'Limitation: counts are reports received, not failure rates. MAUDE has no count of instruments in use or procedures done.',
+      'Limitation: categories come from automated keyword rules, which make mistakes.',
       'Limitation: no comparisons between companies or products.',
     ],
     tags: ['Python', 'openFDA', 'FDA MAUDE', 'Data cleaning'],
@@ -223,12 +237,10 @@ export const experience = [
     location: 'San Jose, CA',
     roles: [
       {
-        title: 'Website Lead',
+        title: 'Website Team Lead',
         dates: 'Sep 2026 – Present',
         points: [
-          'Designed and built the conference website (babdc.org) from scratch with Astro and Tailwind CSS, replacing an outdated Wix site; reusable components and data files let future officers update content by editing a single file.',
-          'Deployed on Cloudflare with a custom domain, keeping hosting cost to about $15 per year.',
-          'Built and deployed a full-stack attendee check-in app for the conference (see Projects: BABDC 2027 Check-in App).',
+          'Lead the three-person website team; separately built the attendee check-in app solo (see Projects: BABDC 2027 Website and Check-in App).',
         ],
         link: { label: 'Visit babdc.org', href: 'https://babdc.org' },
       },
@@ -278,8 +290,8 @@ export const skills = [
   { group: 'Programming & analysis', icon: 'chart', items: ['Python', 'TypeScript', 'MATLAB'] },
   { group: 'Design', icon: 'cube', items: ['SolidWorks', 'CAD / 3D modeling'] },
   { group: 'Web', icon: 'browser', items: ['HTML/CSS', 'Astro', 'Tailwind CSS', 'React', 'Next.js', 'Full-Stack Development'] },
-  { group: 'Data & delivery', icon: 'layers', items: ['PostgreSQL', 'Supabase', 'CI/CD'] },
-  { group: 'Lab', icon: 'flask', items: ['TLC', 'Specimen fabrication'] },
+  { group: 'Data & delivery', icon: 'layers', items: ['PostgreSQL', 'Supabase', 'GitHub Actions'] },
+  { group: 'Lab', icon: 'flask', items: ['Thin-layer chromatography (TLC)', 'Specimen fabrication'] },
   {
     group: 'Languages',
     icon: 'globe',
@@ -292,14 +304,14 @@ export const certifications = [
   {
     name: 'SOLIDWORKS Design Associate (CSWA)',
     issuer: 'Dassault Systèmes',
-    date: 'December 2026',
+    date: 'December 16, 2026',
     note: 'Credential ID C-2J9MAPTKG6',
     link: '',
   },
   {
     name: 'Python Developer Certification',
     issuer: 'freeCodeCamp',
-    date: 'August 2026',
+    date: 'August 22, 2026',
     note: 'Approximately 300 hours of work',
     link: 'https://freecodecamp.org/certification/shfq/python-v9',
   },

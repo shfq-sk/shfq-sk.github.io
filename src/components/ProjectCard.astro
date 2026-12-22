@@ -16,18 +16,26 @@ const { project } = Astro.props;
     <span class="summary-text">{project.summary}</span>
   </summary>
   <div class="card-body">
-    {project.images && (
-      <div class="shots">
-        {project.images.map((image) => (
-          <a href={image.src} target="_blank" rel="noopener" title="Open full size">
-            <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" />
-          </a>
-        ))}
-      </div>
-    )}
-    <ul>
-      {project.details.map((point) => <li>{point}</li>)}
-    </ul>
+    {(project.parts ?? [{ points: project.details, images: project.images }]).map((part) => (
+      <>
+        {part.heading && <h4>{part.heading}</h4>}
+        {part.images && (
+          <div class="shots">
+            {part.images.map((image) => (
+              <a href={image.src} target="_blank" rel="noopener" title="Open full size">
+                <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" />
+              </a>
+            ))}
+          </div>
+        )}
+        <ul>
+          {part.points.map((point) => <li>{point}</li>)}
+        </ul>
+        {part.link && (
+          <p><a class="button" href={part.link.href}>{part.link.label}<Icon name="arrow" size={16} /></a></p>
+        )}
+      </>
+    ))}
     <ul class="tags">
       {project.tags.map((tag) => <li>{tag}</li>)}
     </ul>
