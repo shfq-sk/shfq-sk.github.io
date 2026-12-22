@@ -20,7 +20,7 @@ export const profile = {
   facts: [
     { icon: 'cap', label: 'Education', value: 'BS Biomedical Engineering, SJSU', note: 'Expected May 2029' },
     { icon: 'dna', label: 'Focus', value: 'Bioinformatics & Genomics', note: 'Bioinformatics minor in progress' },
-    { icon: 'pin', label: 'Based in', value: 'San Francisco Bay Area', note: '' },
+    { icon: 'pin', label: 'Based in', value: 'Sunnyvale, CA', note: '' },
   ],
   description:
     'Portfolio of Shafeeq Shaik, a Biomedical Engineering student at San José State University interested in bioinformatics and genomics.',
