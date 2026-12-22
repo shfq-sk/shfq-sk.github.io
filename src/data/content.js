@@ -96,6 +96,32 @@ export const projects = [
     link: { label: 'View code and results', href: 'https://github.com/shfq-sk/gene-expression-analysis' },
   },
   {
+    // Facts and plot come from the README and results of the linked repository.
+    // Keep the limitations with the findings.
+    title: 'MAUDE Reports on Orthopedic Impactors',
+    icon: 'chart',
+    meta: 'Exploratory analysis · Public FDA data',
+    summary: 'Exploratory analysis of public FDA adverse event reports: what failure modes do reports on orthopedic surgical impactors describe?',
+    details: [
+      'Analyzed 28,881 openFDA MAUDE reports received 2015–2025, after excluding non-impactors and near-certain copies.',
+      'Grouped the described failures in Python using coded problem fields and phrase rules. Fracture or breakage was the most common, appearing in 79.9% of reports.',
+      'In a 150-report spot check by an AI assistant, not an independent expert, 8.0% had at least one wrong label.',
+      'Limitation: reports are unverified and incomplete. Some are voluntary, many events are never reported, and some duplicates remain.',
+      'Limitation: no failure rates. MAUDE has no count of instruments in use or procedures done.',
+      'Limitation: no comparisons between companies or products.',
+    ],
+    tags: ['Python', 'openFDA', 'FDA MAUDE', 'Data cleaning'],
+    images: [
+      {
+        src: '/images/maude-failure-categories.png',
+        alt: 'Bar chart of reports by failure category: fracture or breakage 79.9%, cracking 11.7%, wear or deformation 11.3%, jamming or fit 9.0%, loosening or disassembly 5.0%, other 3.6%. Counts are reports, not failure rates.',
+        width: 1280,
+        height: 656,
+      },
+    ],
+    link: { label: 'View code and methods', href: 'https://github.com/shfq-sk/maude-orthopedic-impactor-analysis' },
+  },
+  {
     title: 'Tibial Impactor Redesign',
     icon: 'cube',
     badge: 'Student team project',
