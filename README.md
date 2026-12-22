@@ -8,10 +8,10 @@ All text is in [`src/data/content.js`](src/data/content.js). You do not need to 
 
 The headshot is `public/images/shafeeq.jpg` (`profile.photo`; if empty, initials show). Crop new photos square and remove location metadata before adding them.
 
-To add a project photo, put it in `public/images/` and add this to the project:
+To add project photos or screenshots, put them in `public/images/` and add this to the project (clicking one opens it full size):
 
 ```js
-image: { src: '/images/name.jpg', alt: 'What the photo shows' },
+images: [{ src: '/images/name.jpg', alt: 'What it shows', width: 900, height: 600 }],
 ```
 
 ## Run it locally

@@ -16,7 +16,15 @@ const { project } = Astro.props;
     <span class="summary-text">{project.summary}</span>
   </summary>
   <div class="card-body">
-    {project.image && <img src={project.image.src} alt={project.image.alt} loading="lazy" />}
+    {project.images && (
+      <div class="shots">
+        {project.images.map((image) => (
+          <a href={image.src} target="_blank" rel="noopener" title="Open full size">
+            <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" />
+          </a>
+        ))}
+      </div>
+    )}
     <ul>
       {project.details.map((point) => <li>{point}</li>)}
     </ul>

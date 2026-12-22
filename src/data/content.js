@@ -35,9 +35,43 @@ export const contact = {
 
 // Each project is one expandable card.
 // `icon` is a name from src/components/Icon.astro.
-// `image` is optional: put the file in public/images/ and add
-//   image: { src: '/images/name.jpg', alt: 'What the photo shows' }
+// `images` is optional: put files in public/images/ and add
+//   images: [{ src: '/images/name.jpg', alt: 'What it shows', width: 900, height: 600 }]
+// Visitors can click an image to open it full size.
 export const projects = [
+  {
+    // Do not link to the live app or its source: it holds real attendee data.
+    // The screenshots use demo data only.
+    title: 'BABDC 2027 Check-in App',
+    icon: 'qr',
+    badge: 'Featured',
+    meta: '2027 Bay Area Biomedical Device Conference',
+    summary: 'Built and deployed a web app to manage attendee check-in for a student-run biomedical device conference.',
+    details: [
+      'Full-stack app with Next.js, React and TypeScript on a Supabase (PostgreSQL) backend, deployed on Vercel.',
+      'QR code check-in using a phone camera, with name/email search, badge tracking and live attendance counts.',
+      'Excel/CSV import with column matching and preview, so attendee lists can be re-uploaded without creating duplicate IDs or losing check-in records.',
+      'Personalized QR code emails with batch sending and duplicate-send protection.',
+      'Attendee data secured with role-based access control, PostgreSQL Row Level Security and approval-based staff accounts.',
+      'Email delivery set up with Resend and Cloudflare DNS (SPF, DKIM, DMARC).',
+      'Automated tests (Vitest) and GitHub Actions pipelines for type checks, builds, tests and secret scanning.',
+    ],
+    tags: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Supabase', 'Vercel', 'Resend', 'Cloudflare', 'Docker', 'Vitest', 'GitHub Actions'],
+    images: [
+      {
+        src: '/images/babdc-checkin-search.jpg',
+        alt: 'Check-in search screen with demo data: two matching attendees, a count of 128 of 200 checked in and 117 badges given, and a table by attendee type',
+        width: 900,
+        height: 820,
+      },
+      {
+        src: '/images/babdc-checkin-attendee.jpg',
+        alt: 'Demo attendee page showing check-in and badge times, undo buttons, an Email QR code button and the QR code',
+        width: 900,
+        height: 1040,
+      },
+    ],
+  },
   {
     // Facts and plot come from the README and results of the linked repository.
     title: 'Lung Tumor Gene Expression Analysis',
@@ -51,10 +85,14 @@ export const projects = [
       'Exploratory and simplified: the results are associations and have not been validated in a second dataset or in the lab.',
     ],
     tags: ['Python', 'Bioinformatics', 'PCA', 'Differential expression'],
-    image: {
-      src: '/images/gene-expression-volcano.png',
-      alt: 'Volcano plot of gene expression changes between lung tumor and adjacent normal tissue',
-    },
+    images: [
+      {
+        src: '/images/gene-expression-volcano.png',
+        alt: 'Volcano plot of gene expression changes between lung tumor and adjacent normal tissue',
+        width: 1045,
+        height: 990,
+      },
+    ],
     link: { label: 'View code and results', href: 'https://github.com/shfq-sk/gene-expression-analysis' },
   },
   {

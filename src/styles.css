@@ -196,7 +196,9 @@ summary:hover { background: var(--chip); }
 .chevron { display: flex; color: var(--muted); transition: rotate 0.2s; }
 details[open] .chevron { rotate: 180deg; }
 .card-body { padding: 0.4rem 1.2rem 1.3rem; border-top: 1px solid var(--edge); }
-.card-body img { display: block; width: 100%; max-width: 26rem; height: auto; margin: 1rem auto 0; border-radius: 0.9rem; }
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.75rem; align-items: start; margin-top: 1rem; }
+.shots a { display: block; width: 100%; max-width: 26rem; margin-inline: auto; cursor: zoom-in; }
+.shots img { display: block; width: 100%; height: auto; border: 1px solid var(--edge); border-radius: 0.9rem; }
 .card-body p { margin-top: 1rem; }
 .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0; list-style: none; }
 .tags li { margin: 0; padding: 0.2rem 0.7rem; border-radius: 0.5rem; background: var(--chip); font-size: 0.82rem; }
