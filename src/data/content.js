@@ -182,9 +182,10 @@ export const experience = [
 ];
 
 export const skills = [
-  { group: 'Programming & analysis', icon: 'chart', items: ['Python', 'MATLAB'] },
+  { group: 'Programming & analysis', icon: 'chart', items: ['Python', 'TypeScript', 'MATLAB'] },
   { group: 'Design', icon: 'cube', items: ['SolidWorks', 'CAD / 3D modeling'] },
-  { group: 'Web', icon: 'browser', items: ['HTML/CSS', 'Astro', 'Tailwind CSS'] },
+  { group: 'Web', icon: 'browser', items: ['HTML/CSS', 'Astro', 'Tailwind CSS', 'React', 'Next.js', 'Full-Stack Development'] },
+  { group: 'Data & delivery', icon: 'layers', items: ['PostgreSQL', 'Supabase', 'CI/CD'] },
   { group: 'Lab', icon: 'flask', items: ['TLC', 'Specimen fabrication'] },
   {
     group: 'Languages',
