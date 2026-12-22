@@ -75,6 +75,31 @@ export const projects = [
   {
     // Facts and plot come from the README of the linked repository.
     // Keep the limits with the findings.
+    title: 'RNA-seq: Dexamethasone Response',
+    icon: 'flask',
+    meta: 'Paired reanalysis · Public teaching dataset GSE52778',
+    summary: 'Which genes are expressed differently in human airway smooth muscle cells from four donors after treatment with the steroid dexamethasone?',
+    details: [
+      'Reanalyzed gene counts published by NCBI in Python with PyDESeq2, using a paired design that compares each donor with themselves across 16,802 genes.',
+      'Found 458 genes at least 2-fold higher and 421 at least 2-fold lower with dexamethasone (adjusted p < 0.05).',
+      'Limitation: a small sample of four donors, which supports conclusions about large effects only.',
+      'Limitation: the gene list is fragile. Dropping any one donor loses 12% to 21% of the called genes.',
+      'Limitation: no validation in another dataset or in the lab.',
+    ],
+    tags: ['Python', 'RNA-seq', 'PyDESeq2', 'Differential expression'],
+    images: [
+      {
+        src: '/images/rnaseq-volcano.png',
+        alt: 'Volcano plot of gene expression with dexamethasone against untreated cells: 458 genes higher and 421 lower. One gene, ALOX15B, is marked as having an unreliable fold change.',
+        width: 1042,
+        height: 819,
+      },
+    ],
+    link: { label: 'View code and results', href: 'https://github.com/shfq-sk/rnaseq-differential-expression' },
+  },
+  {
+    // Facts and plot come from the README of the linked repository.
+    // Keep the limits with the findings.
     title: 'TP53 Variants in ClinVar',
     icon: 'dna',
     meta: 'Exploratory analysis · Public ClinVar data',
