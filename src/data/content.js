@@ -73,6 +73,33 @@ export const projects = [
     ],
   },
   {
+    // Facts and plot come from the README of the linked repository.
+    // Keep the limits with the findings.
+    title: 'TP53 Variants in ClinVar',
+    icon: 'dna',
+    meta: 'Exploratory analysis · Public ClinVar data',
+    summary: 'Exploratory analysis of public ClinVar data: how do pathogenic and benign germline TP53 variants differ by type and position in the protein?',
+    details: [
+      'Cleaned the December 2026 ClinVar release in Python, going from 3,969 unique TP53 variants to 2,342 with a clear pathogenic or benign classification.',
+      '94% of pathogenic missense variants were in the DNA-binding domain, compared with 27% of benign ones.',
+      'Tested the pattern by shuffling the labels 10,000 times; no shuffle was as extreme as the real data.',
+      'Limitation: the clustering is partly built into the classifications, because location can be used as evidence of pathogenicity. It is not an independent biological discovery.',
+      'Limitation: this is not clinical interpretation and must not be used for any health decision.',
+      'Limitation: one gene, from one dated release of submitted data.',
+      'Data: ClinVar (NCBI); protein domains from UniProt (CC BY 4.0).',
+    ],
+    tags: ['Python', 'Bioinformatics', 'ClinVar', 'Permutation testing'],
+    images: [
+      {
+        src: '/images/clinvar-tp53-positions.png',
+        alt: 'TP53 missense variants by protein position: pathogenic ones concentrate in the DNA-binding domain, while benign ones are spread along the protein',
+        width: 1600,
+        height: 1056,
+      },
+    ],
+    link: { label: 'View code and results', href: 'https://github.com/shfq-sk/clinvar-variant-analysis' },
+  },
+  {
     // Facts and plot come from the README and results of the linked repository.
     title: 'Lung Tumor Gene Expression Analysis',
     icon: 'dna',
@@ -94,6 +121,32 @@ export const projects = [
       },
     ],
     link: { label: 'View code and results', href: 'https://github.com/shfq-sk/gene-expression-analysis' },
+  },
+  {
+    // Facts and plot come from the README and results of the linked repository.
+    // Keep the limitations with the findings.
+    title: 'MAUDE Reports on Orthopedic Impactors',
+    icon: 'chart',
+    meta: 'Exploratory analysis · Public FDA data',
+    summary: 'Exploratory analysis of public FDA adverse event reports: what failure modes do reports on orthopedic surgical impactors describe?',
+    details: [
+      'Analyzed 28,881 openFDA MAUDE reports received 2015–2025, after excluding non-impactors and near-certain copies.',
+      'Grouped the described failures in Python using coded problem fields and phrase rules. Fracture or breakage was the most common, appearing in 79.9% of reports.',
+      'In a 150-report spot check by an AI assistant, not an independent expert, 8.0% had at least one wrong label.',
+      'Limitation: reports are unverified and incomplete. Some are voluntary, many events are never reported, and some duplicates remain.',
+      'Limitation: no failure rates. MAUDE has no count of instruments in use or procedures done.',
+      'Limitation: no comparisons between companies or products.',
+    ],
+    tags: ['Python', 'openFDA', 'FDA MAUDE', 'Data cleaning'],
+    images: [
+      {
+        src: '/images/maude-failure-categories.png',
+        alt: 'Bar chart of reports by failure category: fracture or breakage 79.9%, cracking 11.7%, wear or deformation 11.3%, jamming or fit 9.0%, loosening or disassembly 5.0%, other 3.6%. Counts are reports, not failure rates.',
+        width: 1280,
+        height: 656,
+      },
+    ],
+    link: { label: 'View code and methods', href: 'https://github.com/shfq-sk/maude-orthopedic-impactor-analysis' },
   },
   {
     // Facts and plot come from the README of the linked repository.
@@ -121,32 +174,6 @@ export const projects = [
       },
     ],
     link: { label: 'View code and results', href: 'https://github.com/shfq-sk/ecg-analysis' },
-  },
-  {
-    // Facts and plot come from the README and results of the linked repository.
-    // Keep the limitations with the findings.
-    title: 'MAUDE Reports on Orthopedic Impactors',
-    icon: 'chart',
-    meta: 'Exploratory analysis · Public FDA data',
-    summary: 'Exploratory analysis of public FDA adverse event reports: what failure modes do reports on orthopedic surgical impactors describe?',
-    details: [
-      'Analyzed 28,881 openFDA MAUDE reports received 2015–2025, after excluding non-impactors and near-certain copies.',
-      'Grouped the described failures in Python using coded problem fields and phrase rules. Fracture or breakage was the most common, appearing in 79.9% of reports.',
-      'In a 150-report spot check by an AI assistant, not an independent expert, 8.0% had at least one wrong label.',
-      'Limitation: reports are unverified and incomplete. Some are voluntary, many events are never reported, and some duplicates remain.',
-      'Limitation: no failure rates. MAUDE has no count of instruments in use or procedures done.',
-      'Limitation: no comparisons between companies or products.',
-    ],
-    tags: ['Python', 'openFDA', 'FDA MAUDE', 'Data cleaning'],
-    images: [
-      {
-        src: '/images/maude-failure-categories.png',
-        alt: 'Bar chart of reports by failure category: fracture or breakage 79.9%, cracking 11.7%, wear or deformation 11.3%, jamming or fit 9.0%, loosening or disassembly 5.0%, other 3.6%. Counts are reports, not failure rates.',
-        width: 1280,
-        height: 656,
-      },
-    ],
-    link: { label: 'View code and methods', href: 'https://github.com/shfq-sk/maude-orthopedic-impactor-analysis' },
   },
 ];
 
