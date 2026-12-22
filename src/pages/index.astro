@@ -36,18 +36,18 @@ const title = `${profile.name} · Portfolio`;
     <link rel="canonical" href={Astro.site} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
-  <body>
+  <body id="top">
     <div class="backdrop" aria-hidden="true"></div>
 
     <nav class="glass dock" aria-label="Sections">
+      <a class="brand" href="#top">{profile.name}</a>
       {sections.map((s) => (
         <a href={`#${s.id}`}><Icon name={s.icon} size={18} /><span>{s.label}</span></a>
       ))}
     </nav>
 
     <main>
-      <header class="glass hero">
-        <div class="banner" aria-hidden="true"></div>
+      <header class="hero">
         {profile.photo
           ? <img class="avatar" src={profile.photo} alt={`Photo of ${profile.name}`} width="560" height="560" />
           : <span class="avatar" aria-hidden="true">{profile.initials}</span>}
