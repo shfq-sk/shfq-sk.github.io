@@ -96,6 +96,33 @@ export const projects = [
     link: { label: 'View code and results', href: 'https://github.com/shfq-sk/gene-expression-analysis' },
   },
   {
+    // Facts and plot come from the README of the linked repository.
+    // Keep the limits and the data attribution (ODC-By) with the card.
+    title: 'ECG Beat Detection and HRV',
+    icon: 'pulse',
+    meta: 'Learning project · Four public MIT-BIH records',
+    summary: 'A learning project that finds heartbeats in four public ECG recordings, measures heart rate variability and checks the results against expert annotations.',
+    details: [
+      'Filtered the signals and built a Pan-Tompkins-style beat detector from scratch in Python.',
+      'Computed heart rate and heart rate variability (SDNN, RMSSD) and flagged unusually timed beats.',
+      'At a ±150 ms tolerance, sensitivity was at least 99.57% and precision at least 98.27% on each of the four records.',
+      'Where it fails: most detector errors are on the noisy record (105), and the timing rule found only 3.40% of early beats on record 232.',
+      'Limitation: four hand-picked records from one database, one lead, offline processing.',
+      'Limitation: no clinical validation. This is not a diagnostic tool or a medical device.',
+      'Data: MIT-BIH Arrhythmia Database (PhysioNet), Open Data Commons Attribution License v1.0.',
+    ],
+    tags: ['Python', 'Signal processing', 'ECG'],
+    images: [
+      {
+        src: '/images/ecg-beat-detection.png',
+        alt: 'Ten seconds of MIT-BIH record 105: detected R peaks against expert annotations, with two small beats at the start missed by the detector. Below, the energy signal used for detection.',
+        width: 1430,
+        height: 650,
+      },
+    ],
+    link: { label: 'View code and results', href: 'https://github.com/shfq-sk/ecg-analysis' },
+  },
+  {
     // Facts and plot come from the README and results of the linked repository.
     // Keep the limitations with the findings.
     title: 'MAUDE Reports on Orthopedic Impactors',
@@ -120,18 +147,6 @@ export const projects = [
       },
     ],
     link: { label: 'View code and methods', href: 'https://github.com/shfq-sk/maude-orthopedic-impactor-analysis' },
-  },
-  {
-    title: 'Tibial Impactor Redesign',
-    icon: 'cube',
-    badge: 'Student team project',
-    meta: 'SJSU BME · 5 members · Fall 2026',
-    summary: 'Redesigning a tibial impactor to address crack and fracture failures at its quick-connect joint.',
-    details: [
-      'The team is redesigning the DePuy Attune RP Tibial Impactor to address crack and fracture failures at the quick-connect joint reported in FDA MAUDE.',
-      'My part: modeled the strike cap component in SolidWorks.',
-    ],
-    tags: ['SolidWorks', 'CAD'],
   },
 ];
 

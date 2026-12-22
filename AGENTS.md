@@ -20,7 +20,7 @@ One-page static portfolio built with Astro. No framework components, no client-s
 - Leave out high school, high school jobs and volunteering. The one exception the owner asked for: Website Committee Volunteer, BABDC 2026.
 - Experience holds roles with short bullets; Projects holds standalone builds with their own story and screenshots. Never repeat text between them: a role gets one line pointing to its project.
 - Never link to the BABDC check-in app or its source repository, or include its keys, URLs or environment details. It handles real attendee data. Use only demo-data screenshots, and check that any QR code in one holds no real link or ID.
-- The tibial impactor redesign stays labeled as a student team project. No company logos, and keep the owner's own part (the strike cap model) distinct from the team's work.
+- The owner removed the tibial impactor redesign project from the site. Do not add it back unless they ask.
 - Keep it fast to scan and good on phones.
 - The public contact details are the email, LinkedIn, GitHub and Instagram in `content.js`. Do not add a phone number or street address.
 
