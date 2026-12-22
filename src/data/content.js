@@ -39,6 +39,25 @@ export const contact = {
 //   image: { src: '/images/name.jpg', alt: 'What the photo shows' }
 export const projects = [
   {
+    // Facts and plot come from the README and results of the linked repository.
+    title: 'Lung Tumor Gene Expression Analysis',
+    icon: 'dna',
+    meta: 'Independent learning project · Public NCBI GEO data',
+    summary: 'Which genes differ between lung tumors and neighboring normal tissue in non-smoking women?',
+    details: [
+      'Reanalyzed GSE19804: 120 paired tumor and adjacent normal samples from 60 female patients in Taiwan.',
+      'Built a Python pipeline that cleans the data, checks sample quality, runs PCA and applies a paired t-test with Benjamini-Hochberg correction to 20,848 genes.',
+      'Found 383 genes at least 2-fold higher and 800 at least 2-fold lower in tumors (adjusted p < 0.05).',
+      'Exploratory and simplified: the results are associations and have not been validated in a second dataset or in the lab.',
+    ],
+    tags: ['Python', 'Bioinformatics', 'PCA', 'Differential expression'],
+    image: {
+      src: '/images/gene-expression-volcano.png',
+      alt: 'Volcano plot of gene expression changes between lung tumor and adjacent normal tissue',
+    },
+    link: { label: 'View code and results', href: 'https://github.com/shfq-sk/gene-expression-analysis' },
+  },
+  {
     title: 'Planar Biaxial Tester',
     icon: 'axes',
     meta: 'Undergraduate research · Aug 2025 – Present',
