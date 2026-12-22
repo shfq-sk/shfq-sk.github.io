@@ -91,6 +91,9 @@ const title = `${profile.name} · Portfolio`;
                     <ul>
                       {role.points.map((point) => <li>{point}</li>)}
                     </ul>
+                    {role.link && (
+                      <a class="verify" href={role.link.href}>{role.link.label}<Icon name="arrow" size={15} /></a>
+                    )}
                   </div>
                 ))}
               </article>

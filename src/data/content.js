@@ -58,31 +58,6 @@ export const projects = [
     link: { label: 'View code and results', href: 'https://github.com/shfq-sk/gene-expression-analysis' },
   },
   {
-    title: 'Planar Biaxial Tester',
-    icon: 'axes',
-    meta: 'Undergraduate research · Aug 2025 – Present',
-    summary: 'A low-cost tester for characterizing soft tissue mechanics.',
-    details: [
-      'Design, build, and test the tester, using LEGO components for the frame, 3D-modeled buckets for loading weights, and fishing line to transmit load.',
-      'Fabricate latex specimens with a black speckle pattern.',
-      'Analyze specimen quality and test performance in MATLAB.',
-    ],
-    tags: ['MATLAB', '3D modeling', 'Specimen fabrication'],
-  },
-  {
-    title: 'BABDC Conference Website',
-    icon: 'browser',
-    meta: 'Website Lead · Sep 2026 – Present',
-    summary: 'The website for the 2027 Bay Area Biomedical Device Conference.',
-    details: [
-      'Designed and built babdc.org from scratch, replacing an outdated Wix site that was difficult to maintain.',
-      'Created reusable components and data files so content updates happen in one file, making the site easy for future officers to maintain.',
-      'Deployed on Cloudflare for about $15 per year.',
-    ],
-    tags: ['Astro', 'Tailwind CSS', 'Cloudflare'],
-    link: { label: 'Visit babdc.org', href: 'https://babdc.org' },
-  },
-  {
     title: 'Tibial Impactor Redesign',
     icon: 'cube',
     badge: 'Student team project',
@@ -105,7 +80,10 @@ export const experience = [
       {
         title: 'Undergraduate Research Assistant',
         dates: 'Aug 2025 – Present',
-        points: ['Planar biaxial tester for soft tissue mechanics (see Projects).'],
+        points: [
+          'Design, build, and test a low-cost planar biaxial tester for characterizing soft tissue mechanics, using LEGO components for the frame, 3D-modeled buckets for loading weights, and fishing line to transmit load.',
+          'Fabricate latex specimens with a black speckle pattern and analyze specimen quality and test performance in MATLAB.',
+        ],
       },
     ],
   },
@@ -116,7 +94,12 @@ export const experience = [
       {
         title: 'Website Lead',
         dates: 'Sep 2026 – Present',
-        points: ['Designed and built babdc.org (see Projects).'],
+        points: [
+          'Designed and built the conference website (babdc.org) from scratch with Astro and Tailwind CSS, replacing an outdated Wix site; reusable components and data files let future officers update content by editing a single file.',
+          'Deployed on Cloudflare with a custom domain, keeping hosting cost to about $15 per year.',
+          'Built and deployed a full-stack attendee check-in app for the conference (see Projects: BABDC 2027 Check-in App).',
+        ],
+        link: { label: 'Visit babdc.org', href: 'https://babdc.org' },
       },
     ],
   },
@@ -141,6 +124,20 @@ export const experience = [
         title: 'Social Media Coordinator',
         dates: 'Aug 2026 – Sep 2026',
         points: ['Brainstormed content ideas and created reels and posters to promote club events.'],
+      },
+    ],
+  },
+  {
+    organization: 'BABDC 2026',
+    location: 'San Jose, CA',
+    roles: [
+      {
+        title: 'Website Committee Volunteer',
+        dates: 'Oct 2025 – Apr 2026',
+        points: [
+          'Managed and updated the conference website, keeping program, speaker, and sponsor information current; streamlined registration and schedule navigation for attendees.',
+          'Supported on-site event operations, including setup, attendee greeting, and speaker introductions.',
+        ],
       },
     ],
   },
