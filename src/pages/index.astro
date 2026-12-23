@@ -49,7 +49,7 @@ const title = `${profile.name} · Portfolio`;
     <main>
       <header class="hero">
         {profile.photo
-          ? <img class="avatar" src={profile.photo} alt={`Photo of ${profile.name}`} width="560" height="560" />
+          ? <img class="avatar" src={profile.photo} alt={`Photo of ${profile.name}`} width="480" height="480" />
           : <span class="avatar" aria-hidden="true">{profile.initials}</span>}
         <h1>{profile.name}</h1>
         <p class="headline">{profile.headline}</p>

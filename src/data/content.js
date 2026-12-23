@@ -9,7 +9,7 @@ export const profile = {
   initials: 'SS',
   // Optional headshot: put it in public/images/ and set e.g. '/images/me.jpg'.
   // The initials show while this is empty.
-  photo: '/images/shafeeq.jpg',
+  photo: '/images/shafeeq.webp',
   // "Sophomore" goes out of date: check it each school year.
   intro:
     'Sophomore Biomedical Engineering student at San José State University interested in bioinformatics and genomics, with hands-on experience in biomechanics research, CAD, and Python.',
